@@ -16,7 +16,12 @@
   <depend>rcpputils</depend>
   <depend>rcutils</depend>
   <depend>sensor_msgs</depend>
+  <depend>nebula_msgs</depend>
   <depend>std_msgs</depend>
+  <depend>seyond_decoder</depend>
+  <depend>seyond_nebula_decoder</depend>
+  <depend>pcl_conversions</depend>
+  <depend>builtin_interfaces</depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>

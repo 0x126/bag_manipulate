@@ -15,7 +15,12 @@ find_package(rosbag2_storage_default_plugins REQUIRED)
 find_package(rcpputils REQUIRED)
 find_package(rcutils REQUIRED)
 find_package(sensor_msgs REQUIRED)
+find_package(nebula_msgs REQUIRED)
 find_package(std_msgs REQUIRED)
+find_package(seyond_decoder REQUIRED)
+find_package(seyond_nebula_decoder REQUIRED)
+find_package(pcl_conversions REQUIRED)
+find_package(builtin_interfaces REQUIRED)
 
 add_executable(bag_manipulate
   src/bag_manipulate.cpp
@@ -37,6 +42,60 @@ target_include_directories(bag_manipulate PUBLIC
 )
 
 install(TARGETS bag_manipulate
+  DESTINATION lib/${PROJECT_NAME}
+)
+
+# Build seyond_bag_decoder executable
+add_executable(seyond_bag_decoder
+  src/seyond_bag_decoder.cpp
+)
+
+target_include_directories(seyond_bag_decoder PRIVATE
+  ${seyond_decoder_INCLUDE_DIRS}
+)
+
+target_link_libraries(seyond_bag_decoder
+  seyond_decoder::seyond_decoder_lib
+)
+
+ament_target_dependencies(seyond_bag_decoder
+  rclcpp
+  sensor_msgs
+  rosbag2_cpp
+  rosbag2_storage
+  seyond_decoder
+)
+
+install(TARGETS seyond_bag_decoder
+  DESTINATION lib/${PROJECT_NAME}
+)
+
+# Build seyond_nebula_bag_decoder executable
+add_executable(seyond_nebula_bag_decoder
+  src/seyond_nebula_bag_decoder.cpp
+)
+
+target_include_directories(seyond_nebula_bag_decoder PRIVATE
+  ${seyond_nebula_decoder_INCLUDE_DIRS}
+)
+
+target_link_libraries(seyond_nebula_bag_decoder
+  seyond_nebula_decoder::seyond_nebula_decoder_lib
+)
+
+ament_target_dependencies(seyond_nebula_bag_decoder
+  rclcpp
+  sensor_msgs
+  nebula_msgs
+  std_msgs
+  builtin_interfaces
+  rosbag2_cpp
+  rosbag2_storage
+  pcl_conversions
+  seyond_nebula_decoder
+)
+
+install(TARGETS seyond_nebula_bag_decoder
   DESTINATION lib/${PROJECT_NAME}
 )
 
